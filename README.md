@@ -6,5 +6,3 @@
 ///exit game
 
 
-Dungeon -> room -> monsters, chests, player
-        -> Player -> weapon, armor

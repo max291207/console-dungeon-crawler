@@ -1,9 +1,10 @@
 public class Main {
-    public static void main(String args) {
+    public static void main(String[] args) {
         
         Scanner scanner = new Scanner(System.in);
 
-        while (true) {
+        boolean running = true;
+        while (running) {
             System.out.println("""
                 What will you do? Traveller.
                 1. Enter Dungeon
@@ -20,7 +21,16 @@ public class Main {
                     dungeon.enter();
                 }
                 case 2 -> {
-
+                    Shop shop = new Shop();
+                    shop.enter();
+                }
+                case 3 -> {
+                    Armory armory = new Armory();
+                    armory.enter();
+                }
+                case 4 -> {
+                    System.out.println("Exiting game");
+                    running = false;
                 }
             }
         }
