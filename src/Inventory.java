@@ -5,5 +5,5 @@ public class Inventory {
     @Override
     public String toString(){
         return "Silver: " + Inventory.silver;
-    }  
+    }
 }

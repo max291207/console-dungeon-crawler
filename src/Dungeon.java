@@ -1,17 +1,25 @@
 public class Dungeon {
-    
-    Room room = new Room();
-    Combat combat = new Combat();
+
+    private static Room room = new Room();
+    private static Player player = new Player(100, 20, 40);
+    //static Combat combat = new Combat();
 
     public void enter(){
 
         System.out.println("Entering the dungeon...");
         boolean running = true;
 
-        while (running) {
+        while (running || player.getHealth()!=0) {
 
             room.generateRoom();
-            combat.initiateCombat();
+            if(room.getMonster() != null){
+                //combat.initiateCombat();
+                //if(survived == false){break;}
+            }
+            if(room.getChest() != null){
+
+            }
+            
 
             System.out.println("""
                 What will you do?
@@ -22,4 +30,11 @@ public class Dungeon {
         }
     }
 
+    //getters
+    public static Player getPlayer() {
+        return player;
+    }
+    public static Room getRoom() {
+        return room;
+    }
 }

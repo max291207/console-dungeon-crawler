@@ -23,12 +23,12 @@ public class Main {
                     dungeon.enter();
                 }
                 case 2 -> {
-                    Shop shop = new Shop();
-                    shop.enter();
+                    //Shop shop = new Shop();
+                    //shop.enter();
                 }
                 case 3 -> {
-                    Armory armory = new Armory();
-                    armory.enter();
+                    //Armory armory = new Armory();
+                    //armory.enter();
                 }
                 case 4 -> {
                     System.out.println("Exiting game");

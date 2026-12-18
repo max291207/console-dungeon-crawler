@@ -1,7 +1,7 @@
 public class Room {
-    int roomNum;
-    Monster monster;
-    Chest chest;
+    private static int roomNum;
+    private Monster monster;
+    private Chest chest;
     
     WeightRandomiser wtRandomiser = new WeightRandomiser();
 
@@ -34,7 +34,7 @@ public class Room {
         chest = wtRandomiser.pickWeighted(chests, chestWts);
 
         if(monster!=null){
-            System.out.println("A " + monster.name + " has appeared!");
+            System.out.println("A " + monster.getName() + " has appeared!");
         }
         if(chest!=null){
             System.out.println("There is a Chest!");
@@ -43,4 +43,21 @@ public class Room {
             System.out.println("Nothing here.");
         }
     }
+
+    //getters
+    public int getRoomNum() {
+        return roomNum;
+    }
+    public Monster getMonster() {
+        return monster;
+    }
+    public Chest getChest() {
+        return chest;
+    }
+    
+    //methods
+    public static void incrementRoomNum(){
+        roomNum++;
+    }
 }
+

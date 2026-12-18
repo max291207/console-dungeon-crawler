@@ -13,4 +13,25 @@ public abstract class Character {
     public void takeDamage(int damage) {
         health -= damage;
     }
+
+    //getters
+    public int getHealth() {
+        return health;
+    }
+    public int getDamage() {
+        return damage;
+    }
+    public int getSpeed() {
+        return speed;
+    }
+    //setters
+    public void setHealth(int health) {
+        if(health>=0){
+            this.health = health;
+        }
+        else{
+            this.health = 0;
+        }
+    }
+
 }
