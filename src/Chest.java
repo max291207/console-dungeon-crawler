@@ -7,8 +7,9 @@ public class Chest {
     }
 
     public void openChest(Player player) {
-        System.out.println("Found " + silver + " silver.");
-        Inventory.silver += silver;
+        System.out.printf("You found %d Silver in the Chest.\n", silver);
+        player.getInventory().addSilver(silver);
+        System.out.printf("Silver: %d\n\n", player.getInventory().getSilver());
     }
 
     //getters

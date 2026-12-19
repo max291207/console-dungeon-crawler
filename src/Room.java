@@ -1,47 +1,28 @@
 public class Room {
-    private static int roomNum;
+    private int roomNum = 0;
     private Monster monster;
     private Chest chest;
+
+    private static final String[] monsterTypes = {"Goblin", "Wolf", "Orc", null};
+    private static final int[] monsterWts = {35, 25, 10, 30};
     
-    WeightRandomiser wtRandomiser = new WeightRandomiser();
+    private static final Integer[] silverCount = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 0};
+    private static  final int[] silverWts = {100, 90, 80, 70, 60, 50, 40 ,30, 20 ,10, 50};
 
-    static Monster[] monsters = {
-        null,
-        new Monster("Goblin", 40, 10, 30),
-        new Monster("Hound", 70, 20, 60),
-        new Monster("Orc", 120, 30, 20)
-    };
-
-    static int[] monsterWts = {30, 35, 25, 10};
-
-    static Chest[] chests = {
-        null,
-        new Chest(10),
-        new Chest(20),
-        new Chest(30),
-        new Chest(40),
-        new Chest(50),
-        new Chest(60),
-        new Chest(70),
-        new Chest(80),
-        new Chest(90),
-        new Chest(100)
-    };
-    static  int[] chestWts = {50, 100, 90, 80, 70, 60, 50, 40 ,30, 20 ,10};
 
     public void generateRoom() {
-        monster = wtRandomiser.pickWeighted(monsters, monsterWts);
-        chest = wtRandomiser.pickWeighted(chests, chestWts);
+        String monsterType = Utils.pickWeighted(monsterTypes, monsterWts);
+        monster = switch (monsterType) {
+            case "Goblin" -> new Monster("Goblin", 40, 10, 30);
+            case "Wolf" -> new Monster("Wolf", 70, 20, 60);
+            case "Orc" -> new Monster("Orc", 120, 30, 20);
+            case null, default -> null;
+        };
 
-        if(monster!=null){
-            System.out.println("A " + monster.getName() + " has appeared!");
-        }
-        if(chest!=null){
-            System.out.println("There is a Chest!");
-        }
-        if(monster == null && chest==null){
-            System.out.println("Nothing here.");
-        }
+        Integer selectedSilver = Utils.pickWeighted(silverCount, silverWts);
+        chest = new Chest(selectedSilver);
+
+        
     }
 
     //getters
@@ -56,8 +37,11 @@ public class Room {
     }
     
     //methods
-    public static void incrementRoomNum(){
+    public void incrementRoomNum(){
         roomNum++;
+    }
+    public void setRoomNum(int roomNum) {
+        this.roomNum = roomNum;
     }
 }
 

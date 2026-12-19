@@ -1,40 +1,84 @@
-public class Dungeon {
+public class Dungeon { 
 
-    private static Room room = new Room();
-    private static Player player = new Player(100, 20, 40);
-    //static Combat combat = new Combat();
+    private Player player;
+    private Room room;
+    private Combat combat;
+    private boolean exploring;
+
+    Dungeon(Player player){
+        this.player = player;
+        this.room = new Room();
+        this.combat = new Combat();
+        this.exploring = true;
+        
+    }
 
     public void enter(){
 
-        System.out.println("Entering the dungeon...");
-        boolean running = true;
+        room.setRoomNum(0);
+        //starting loop
+        while (exploring && player.getHealth()>0) {
 
-        while (running || player.getHealth()!=0) {
-
+            room.incrementRoomNum();
+            System.out.println("Room #" + room.getRoomNum());
             room.generateRoom();
+
+            if(room.getMonster()!=null) {
+                System.out.println("A " + room.getMonster().getName() + " has appeared!");
+            }
+            if(room.getChest()!=null){
+                System.out.println("There is a Chest!\n");
+            }
+            if(room.getMonster() == null && room.getChest()==null){
+                System.out.println("Nothing here.\n");
+            }
+
             if(room.getMonster() != null){
-                //combat.initiateCombat();
-                //if(survived == false){break;}
-            }
-            if(room.getChest() != null){
 
-            }
-            
+                boolean escaped = combat.initiateCombat(player, room.getMonster());
+                if(escaped){ break; }
 
-            System.out.println("""
+                if(player.getHealth() <= 0){
+                    exploring=false;
+                    player.getInventory().setSilver(0);
+                    break;
+                }
+            }
+            if (room.getChest() != null){
+                room.getChest().openChest(player);
+            }
+
+            boolean repeat = true;
+            while(repeat) {
+                System.out.print("""
                 What will you do?
                 1. Next Room
                 2. Inventory
-                3. Exit
-                """);
-        }
+                0. Exit Dungeon
+                Your Choice: """);
+                    
+                int choice = Utils.getIntInput();
+                System.out.println();
+
+                switch (choice) {
+                    case 1 -> repeat = false;
+                    case 2 -> player.getInventory().displayInventory();
+                    case 0 -> {
+                        System.out.println("Exiting Dungeon \n");
+                        repeat = false; 
+                        exploring = false;
+                    }
+                    default -> System.out.println("Invalid Option.\n");
+                }
+            }
+        }   
     }
 
     //getters
-    public static Player getPlayer() {
-        return player;
-    }
-    public static Room getRoom() {
+    public Room getRoom() {
         return room;
+    }
+    public void setExploring(boolean exploring) {
+        this.exploring = exploring;
     }
 }
