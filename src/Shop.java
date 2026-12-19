@@ -4,7 +4,7 @@ public class Shop {
 
     private ArrayList<Consumable> consumables;
 
-    public void enter() {
+    public void enter(Player player) {
         boolean shopping = true;
 
         while (shopping) {
@@ -20,7 +20,7 @@ public class Shop {
             System.out.println();
 
             switch (choice) {
-                // case 1 -> buyConsumables(Player player);
+                case 1 -> buyConsumables(player);
                 // case 2 -> buyArtifacts(Player player);
                 // case 3 -> sell(Player player);
                 case 0 -> {
@@ -33,7 +33,7 @@ public class Shop {
         }
     }
 
-    public void buyConsumables(Player player) {
+    private void buyConsumables(Player player) {
         boolean viewing = true;
 
         while (viewing) {
@@ -62,5 +62,13 @@ public class Shop {
                 break;
             }
         }
+    }
+
+    public ArrayList<Consumable> getConsumables() {
+        return consumables;
+    }
+
+    public void addToConsumablesStock(Consumable consumable) {
+        consumables.add(consumable);
     }
 }

@@ -4,8 +4,8 @@ public class Consumable extends Item {
 
     private int count;
 
-    Consumable(String name, int cost, HashMap<String, Integer> affectedStats, int count) {
-        super(name, cost, affectedStats);
+    Consumable(String name, int cost, HashMap<String, Integer> affectedStats, int count, boolean inShop) {
+        super(name, cost, affectedStats, inShop);
         this.count = count;
     }
 

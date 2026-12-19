@@ -7,7 +7,7 @@ public class Inventory {
 
     private int silver = 1000;
     private ArrayList<Consumable> consumables = new ArrayList<>(List.of(
-            new Consumable("Potion", 20, new HashMap<>(Map.of("health", 20)), 100)));
+            new Consumable("Potion", 20, new HashMap<>(Map.of("health", 20)), 10, true)));
 
     public int getSilver() {
         return silver;
@@ -64,8 +64,10 @@ public class Inventory {
             if (consumables.size() > 0) {
                 System.out.println("Consumables:");
                 int i = 1;
+
                 for (Consumable consumable : consumables) {
-                    System.out.printf("%d. %s : %d \n", i, consumable.getName(), consumable.getCost());
+                    System.out.printf("%d. (%d) %s : %d \n", i, consumable.getCount(), consumable.getName(),
+                            consumable.getCost());
                     i++;
                 }
                 System.out.print("0. Exit Consumables \nYour Choice :");

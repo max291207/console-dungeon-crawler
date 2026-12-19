@@ -1,14 +1,9 @@
-// main base
-///shop
-///armory
-///weaponary
-///Dungeon
-///exit game
 
 
 TO DO:
-make shop, with adding inShop bool to item constructor
+enum stat in using items
+make shop, add currecyType, and possibly use enum for it
 
 git add .
-git commit -m "add "
+git commit -m "add nothing much"
 git push
