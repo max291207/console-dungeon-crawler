@@ -7,11 +7,8 @@
 
 
 TO DO:
-modify inventory to test use of potions in dungeon
-make shop
+make shop, with adding inShop bool to item constructor
 
-items:
-consumable - add, use
-weapons - eqiup
-armor 
-
+git add .
+git commit -m "add "
+git push
